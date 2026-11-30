@@ -31,7 +31,8 @@ img{max-width:100%;display:block}
 @media (hover:hover){.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}.btn-g:hover,.btn-w:hover{box-shadow:0 8px 22px rgba(255,78,12,.2);color:var(--oren)}}
 
 /* nav */
-nav{position:fixed;top:12px;left:12px;right:12px;z-index:20;border-radius:20px;transition:background .25s,box-shadow .25s}
+nav{position:fixed;top:12px;left:12px;right:12px;z-index:20;border-radius:20px;transition:background .25s,box-shadow .25s,transform .35s cubic-bezier(.4,0,.2,1)}
+nav.sembunyi{transform:translateY(calc(-100% - 20px))}
 nav .wrap{display:flex;align-items:center;gap:14px;height:62px;padding:0 10px 0 12px}
 nav .logo{height:42px;background:#fff;border-radius:12px;padding:4px 8px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 nav .logo img{height:34px}
@@ -344,7 +345,11 @@ document.getElementById('thn').textContent=new Date().getFullYear();
 // tautan WhatsApp
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+a.dataset.wa.replace(/ /g,'%20');a.target='_blank';a.rel='noopener'});
 // nav
-const nav=document.getElementById('nav');const cek=()=>nav.classList.toggle('isi',scrollY>40);addEventListener('scroll',cek,{passive:true});cek();
+const nav=document.getElementById('nav');let yLalu=scrollY;
+// header bersembunyi saat scroll ke bawah, muncul lagi saat scroll ke atas
+const cek=()=>{const y=scrollY,d=y-yLalu;nav.classList.toggle('isi',y>40);
+  if(nav.classList.contains('buka')||y<120)nav.classList.remove('sembunyi');else if(d>6)nav.classList.add('sembunyi');else if(d<-6)nav.classList.remove('sembunyi');
+  if(Math.abs(d)>6)yLalu=y};addEventListener('scroll',cek,{passive:true});cek();
 document.getElementById('bgr').onclick=()=>{nav.classList.toggle('buka');nav.classList.add('isi')};
 document.querySelectorAll('#lk a').forEach(a=>a.onclick=()=>nav.classList.remove('buka'));
 // animasi muncul
