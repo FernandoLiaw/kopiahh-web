@@ -16,7 +16,8 @@
 <style>
 :root{--biru:#0146a2;--biru2:#1b6fd8;--oren:#ff4e0c;--oren2:#c63a05;--krem:#fff7f2;--tx:#14213d;--mut:#5d6884;--ln:rgba(20,33,61,.1);--kaca:rgba(255,255,255,.62)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+[hidden]{display:none!important}
 body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--tx);background:radial-gradient(50% 35% at 0% 10%,#ffd2bd 0,transparent 70%),radial-gradient(45% 35% at 100% 30%,#bcd4ff 0,transparent 70%),radial-gradient(60% 40% at 40% 100%,#ffe9c7 0,transparent 70%),#f6f7ff;background-attachment:fixed;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
@@ -76,7 +77,8 @@ nav.isi #bgr{background:rgba(1,70,162,.08);color:var(--tx)}
 nav.isi .nsos a{color:var(--tx)}nav.isi .nsos a:hover{background:rgba(255,78,12,.1);color:var(--oren)}
 @media (max-width:760px){.kontak-h{justify-content:center}.nsos{margin-left:auto}nav .nsos+.btn{display:none}#bgr{margin-left:4px}}
 /* section */
-section{padding:84px 0}
+section{padding:84px 0;scroll-margin-top:0}
+section>.wrap>.kepala:first-child{padding-top:8px}
 .kepala{text-align:center;max-width:640px;margin:0 auto 40px}
 .kepala .kc{color:var(--oren);font-weight:800;font-size:13px;letter-spacing:1.6px;text-transform:uppercase}
 .kepala h2{font-size:clamp(28px,3.6vw,40px);margin:8px 0 10px;letter-spacing:-.8px;line-height:1.15;color:var(--biru)}
@@ -350,6 +352,7 @@ const nav=document.getElementById('nav');let yLalu=scrollY;
 const cek=()=>{const y=scrollY,d=y-yLalu;nav.classList.toggle('isi',y>40);
   if(nav.classList.contains('buka')||y<120)nav.classList.remove('sembunyi');else if(d>6)nav.classList.add('sembunyi');else if(d<-6)nav.classList.remove('sembunyi');
   if(Math.abs(d)>6)yLalu=y};addEventListener('scroll',cek,{passive:true});cek();
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href').length>1){nav.classList.remove('buka');setTimeout(()=>{nav.classList.add('sembunyi');yLalu=scrollY},50)}}));
 document.getElementById('bgr').onclick=()=>{nav.classList.toggle('buka');nav.classList.add('isi')};
 document.querySelectorAll('#lk a').forEach(a=>a.onclick=()=>nav.classList.remove('buka'));
 // animasi muncul
@@ -395,7 +398,7 @@ statusBuka();setInterval(statusBuka,60000);
 // buka link langsung ke bagian (#masukan, #menu, dll): posisikan ulang setelah isi halaman selesai dimuat
 let sudahGeser=false;addEventListener('wheel',()=>sudahGeser=true,{passive:true});addEventListener('touchmove',()=>sudahGeser=true,{passive:true});
 function keHash(){if(sudahGeser||!location.hash||location.hash=='#')return;let el=null;try{el=document.querySelector(location.hash)}catch(e){}
-  if(el){el.querySelectorAll('.muncul').forEach(x=>x.classList.add('lihat'));el.scrollIntoView({behavior:'instant',block:'start'})}}
+  if(el){el.querySelectorAll('.muncul').forEach(x=>x.classList.add('lihat'));el.scrollIntoView({behavior:'instant',block:'start'});nav.classList.add('sembunyi');yLalu=scrollY}}
 addEventListener('load',()=>{keHash();setTimeout(keHash,400)});
 // menu dari aplikasi
 const IKON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg>';
